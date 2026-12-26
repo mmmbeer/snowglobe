@@ -1,0 +1,21 @@
+# Recordings and audio work files stay local
+*.[mM][pP]3
+*.[wW][aA][vV]
+*.[oO][gG][gG]
+*.[mM]4[aA]
+*.[fF][lL][aA][cC]
+*.[aA][aA][cC]
+*.opus
+*.webm
+*.aiff
+dist/audio/*
+!dist/audio/*.js
+
+# Tooling, private inputs and host metadata
+node_modules/
+.openai/
+.env*
+.DS_Store
+*.fbx
+*.zip
+*.tar.gz
