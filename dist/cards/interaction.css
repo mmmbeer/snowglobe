@@ -1,0 +1,283 @@
+@media (max-width: 710px) {
+  #stationery {
+    --pad: 12px;
+  }
+  #stationery[open] {
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 1fr);
+  }
+  .proof {
+    padding: 12px 8px;
+  }
+  .framing {
+    margin-top: 4px;
+  }
+  .framing input {
+    width: min(27vw, 120px);
+  }
+  .filters button {
+    padding: 6px 4px;
+  }
+  .card-finish {
+    padding: 8px 11px;
+  }
+  .save-card {
+    padding: 6px 9px;
+  }
+}
+@media (max-width: 660px) and (orientation: portrait), (max-width: 530px) {
+  #stationery[open] {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'proof' 'panel' 'finish';
+    grid-template-rows: auto minmax(0, min(44dvh, 420px)) minmax(100px, 1fr) auto;
+    padding: max(0px, env(safe-area-inset-top)) 0 max(0px, env(safe-area-inset-bottom));
+  }
+  .card-top {
+    padding-block: 2px;
+  }
+  .card-top h2 {
+    font-size: 1.22rem;
+  }
+  .proof {
+    padding: 10px 9px 3px;
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+  .proof small {
+    display: none !important;
+  }
+  .framing {
+    margin: 0;
+  }
+  .framing label {
+    font-size: 0.9rem;
+  }
+  .framing label:before {
+    content: 'Drag to edit · ';
+    font-weight: 400;
+  }
+  .framing input {
+    width: 23vw;
+  }
+  .card-tabs button {
+    height: 40px;
+  }
+  .filters {
+    padding: 6px 0;
+  }
+  .miniatures {
+    grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  }
+  .card-note {
+    font-size: 0.85rem;
+  }
+  #stationery:has(input[type='text']:focus) {
+    grid-template-rows: auto minmax(0, 29dvh) minmax(100px, 1fr) auto;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #stationery[open] {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+  .proof {
+    padding: 7px;
+  }
+  .proof small {
+    display: none !important;
+  }
+  .card-top {
+    padding-block: 0;
+  }
+  .card-tabs button {
+    height: 37px;
+  }
+  .framing label {
+    font-size: 0.83rem;
+  }
+  .framing input {
+    width: 14vw;
+  }
+}
+
+#stationery[data-orientation='Landscape'] .paper .card-surface {
+  width: min(100cqw, 100cqh * 7 / 5);
+}
+#stationery[data-orientation='Landscape'] .miniatures {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 900px) {
+  #stationery[data-orientation='Landscape'] {
+    width: min(1120px, 96vw);
+    grid-template-columns: minmax(0, 1fr) clamp(350px, 35vw, 420px);
+  }
+}
+@media (max-width: 660px) and (orientation: portrait), (max-width: 530px) {
+  #stationery[data-orientation='Landscape'] {
+    grid-template-rows: auto minmax(0, min(41dvh, calc(70vw + 50px))) minmax(100px, 1fr) auto;
+  }
+  .card-filters {
+    padding-top: 6px;
+  }
+}
+@media (max-height: 590px) {
+  .card-filters {
+    position: static;
+  }
+}
+
+/* Keep editing guides in the DOM, separate from the downloadable artwork. */
+#stationery .proof [hidden] {
+  display: none;
+}
+#stationery .card-surface canvas:focus {
+  outline: none;
+}
+#stationery .card-surface canvas:focus-visible {
+  outline: 2px solid #ffd995;
+  outline-offset: 3px;
+}
+.card-selection {
+  position: absolute;
+  box-sizing: content-box;
+  border: 1.5px solid #fffdf1;
+  box-shadow:
+    0 0 0 1.3px #0a433bec,
+    inset 0 0 0 1.3px #0a433bec;
+  pointer-events: none;
+  z-index: 2;
+}
+.card-selection.text-bounds {
+  padding: 4px 6px;
+  min-height: 14px;
+  min-width: 26px;
+}
+.card-selection button {
+  pointer-events: auto;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  touch-action: none;
+  transition: none;
+}
+#stationery .card-selection button:active {
+  transform: translate(-50%, -50%);
+}
+.card-selection .frame-grip {
+  width: 40px;
+  height: 40px;
+  cursor: grab;
+  border-radius: 50%;
+  color: #fff4cb;
+  background: var(--pine);
+  border: 2px solid #ffdc98;
+  box-shadow: 0 1px 5px #07141199;
+}
+.card-selection .rotate-grip {
+  background: var(--berry);
+}
+.card-selection .frame-grip:active {
+  cursor: grabbing;
+}
+.card-selection button[data-hx]::before {
+  content: '';
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ffce73;
+  border: 2px solid #19453c;
+  box-shadow:
+    0 0 0 1.3px white,
+    0 2px 4px #06191594;
+}
+.card-selection button:is([data-hx='0'], [data-hy='0'])::before {
+  width: 10px;
+  height: 10px;
+  background: #fffdf1;
+  border-radius: 3px;
+}
+.object-tools,
+.object-tools label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.object-tools,
+.framing {
+  min-height: 40px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.object-tools {
+  margin-top: 10px;
+}
+.object-tools span {
+  color: #ffdc98;
+}
+.object-tools button {
+  min-height: 38px;
+  padding: 0 6px;
+}
+.object-tools button:last-child {
+  color: #143e35;
+  background: #ffebbd;
+  padding: 0 13px;
+  min-height: 32px;
+  border-radius: 4px;
+}
+.object-tools label {
+  min-width: 0;
+}
+.object-tools input {
+  width: min(30vw, 145px);
+  accent-color: #ffd689;
+}
+.photo-box .frame-select {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 710px) {
+  .object-tools {
+    margin-top: 4px;
+    gap: 5px;
+  }
+}
+@media (max-width: 660px) and (orientation: portrait), (max-width: 530px) {
+  .object-tools {
+    margin-top: 0;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .object-tools {
+    gap: 2px;
+    font-size: 0.85rem;
+  }
+  .object-tools button {
+    padding: 0 3px;
+  }
+}
+/* Leave room to grab even a small frame between its resize handles. */
+.card-selection {
+  container-type: size;
+  min-width: 36px;
+}
+.card-selection:not(.text-bounds) {
+  min-height: 36px;
+}
+.card-selection:not(.text-bounds) button[data-hx] {
+  width: min(28px, 49cqw);
+  height: min(28px, 49cqh);
+}
+.card-selection.text-bounds button {
+  height: min(28px, 100cqh + 6px);
+}
+@media (min-width: 661px) and (max-width: 920px) and (min-height: 481px) {
+  .proof small {
+    min-height: 2.7em;
+  }
+}

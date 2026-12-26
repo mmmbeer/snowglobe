@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="23" viewBox="0 0 132 23">
+ <defs>
+  <radialGradient id="light"><stop stop-color="#ffdd82"/><stop offset="1" stop-color="#ff9626" stop-opacity="0"/></radialGradient>
+  <g id="lamp"><circle r="11" fill="url(#light)"/><rect x="-2.6" y="-4" width="5.2" height="8" rx="2.6" fill="#fff5b2" stroke="#ffc36a"/></g>
+ </defs>
+ <path d="M-6 0Q66 21 138 0" stroke="#0b3029" stroke-width="4" fill="none"/>
+ <path d="M-6 0Q66 21 138 0" stroke="#50815b" stroke-width="1" fill="none"/>
+ <use href="#lamp" transform="translate(15 9) rotate(17)"/>
+ <use href="#lamp" x="49" y="13"/><use href="#lamp" x="83" y="13"/>
+ <use href="#lamp" transform="translate(117 9) rotate(-17)"/>
+</svg>

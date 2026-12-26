@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hollywick | A Christmas Village</title>
+    <meta
+      name="description"
+      content="Make your own miniature Christmas village. Paint porcelain cottages, plant snow-covered pines and watch villagers skate on frozen ponds."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="panels.css" />
+    <link rel="stylesheet" href="ui/loading.css" />
+    <link rel="modulepreload" href="main.js" />
+    <link rel="stylesheet" href="cards/editor.css" />
+    <link rel="stylesheet" href="cards/interaction.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="aurora" aria-hidden="true" hidden></canvas>
+    <dialog id="loading" aria-labelledby="loading-title">
+      <div class="winter-scene">
+        <h2 id="loading-title">Loading Hollywick</h2>
+        <svg class="winter-art" viewBox="0 0 620 233" aria-hidden="true">
+          <defs>
+            <linearGradient id="snowdrift" x2="0" y2="1">
+              <stop stop-color="#ffffff"/><stop offset=".58" stop-color="#dfeffc"/><stop offset="1" stop-color="#9ebddd"/>
+            </linearGradient>
+            <linearGradient id="fir-needles">
+              <stop stop-color="#0a3140"/><stop offset=".52" stop-color="#13534a"/><stop offset="1" stop-color="#24806b"/>
+            </linearGradient>
+            <radialGradient id="moonlit"><stop stop-color="#ffefb8" stop-opacity=".53"/><stop offset="1" stop-color="#ffdf99" stop-opacity="0"/></radialGradient>
+            <linearGradient id="windowgold" x2=".12" y2="1"><stop stop-color="#fffada"/><stop offset="1" stop-color="#ffab33"/></linearGradient>
+            <g id="snowy-fir" stroke-linejoin="round">
+              <path fill="#7d4940" d="M-6 0L-4-40H4L6 0Z"/>
+              <path fill="url(#fir-needles)" stroke="#0c3740" stroke-width="2" d="M0-116Q-10-87-24-76L-14-75Q-19-61-33-49L-21-48Q-27-30-44-18Q0 1 44-18Q28-30 21-48L33-49Q19-61 14-75L24-76Q10-87 0-116Z"/>
+              <path fill="url(#snowdrift)" d="M0-124Q-11-95-23-86Q-28-76-17-79Q-2-84 3-79Q11-73 18-80Q29-78 21-88Q9-99 0-124M-15-70Q-4-64 15-70Q24-58 31-54Q40-42 20-47Q13-43 1-50Q-13-43-21-49Q-36-44-32-54Q-22-58-15-70M-24-39Q-8-31 0-37Q14-31 24-39Q32-27 43-23Q48-13 34-15Q19-12 11-20Q-4-12-12-19Q-22-13-34-18Q-46-12-44-23Q-33-28-24-39"/>
+              <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M0-118L-13-94M-11-68L-23-56M-21-35L-35-24"/>
+            </g>
+            <g id="fairy-lights">
+              <path stroke="#f5cc77" stroke-width="1.4" fill="none" d="M-20-77Q0-61 18-78M-27-48Q0-30 29-48"/>
+              <g fill="#fff197"><circle cx="-14" cy="-73" r="3.5"/><circle cx="12" cy="-73" r="3"/><circle cx="0" cy="-39" r="4"/></g>
+              <g fill="#fa5855"><circle cx="1" cy="-69" r="3"/><circle cx="-20" cy="-44" r="3.5"/><circle cx="21" cy="-44" r="3.5"/></g>
+            </g>
+            <g id="lit-pane">
+              <rect x="-12" y="-15" width="24" height="30" fill="url(#windowgold)" stroke="#6d3526" stroke-width="3" rx="4"/>
+              <path stroke="#a45931" stroke-width="2" d="M0-15V15M-12 0H12"/>
+              <path d="M-14 15H14" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <path id="star-glint" fill="#ffe5a4" d="M0-10L2-2L8 0L2 2L0 10L-2 2L-8 0L-2-2Z"/>
+          </defs>
+          <circle fill="url(#moonlit)" cx="402" cy="58" r="86"/>
+          <circle fill="#fff0bb" cx="402" cy="58" r="29"/>
+          <use href="#star-glint" x="133" y="28"/><use href="#star-glint" x="225" y="65"/>
+          <use href="#star-glint" x="333" y="28"/><use href="#star-glint" x="490" y="48"/>
+          <path fill="#506991" d="M28 180L126 116L161 130L224 81L263 121L319 95L355 115L413 70L503 146L537 130L594 184Z"/>
+          <path fill="#c4d6f0" d="M163 129L224 81L263 121L230 104L222 115L209 104ZM355 115L413 70L474 123L419 94L405 105L399 96Z"/>
+          <path fill="#acc8e5" d="M20 186Q113 112 256 148T472 143Q542 140 605 187L405 209H150Z"/>
+          <path fill="url(#snowdrift)" d="M5 190Q98 154 144 161Q226 140 314 166Q458 132 616 191C553 229 102 238 5 190"/>
+          <g transform="translate(305 175)">
+            <g class="warm-smoke" fill="#e1ecff" opacity=".6"><circle cx="-41" cy="-106" r="6"/><circle cx="-46" cy="-119" r="8"/><circle cx="-57" cy="-133" r="10"/></g>
+            <path d="M-48-63V-96H-31V-61" fill="#a33a38" stroke="#602d31" stroke-width="3"/>
+            <path d="M-52-96H-28" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+            <path fill="#bf493b" stroke="#653633" stroke-width="3" d="M-64-54H30V0H-64Z"/>
+            <path fill="#742339" d="M-74-49L-44-85L27-97L63-49Z"/>
+            <path fill="url(#snowdrift)" d="M-78-57L-49-93Q-47-97-36-96L27-104L12-71L-3-59Q-11-53-21-58Q-33-52-44-58Q-54-52-65-56Q-90-48-78-57"/>
+            <use href="#lit-pane" x="-42" y="-26"/>
+            <path fill="#ffdb98" stroke="#762c31" stroke-width="5" d="M-13 0V-60L25-97L63-60V0Z"/>
+            <path fill="none" stroke="#822735" stroke-width="12" d="M-23-47L25-98L73-47"/>
+            <path fill="none" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="10" d="M-25-55L25-104L74-55"/>
+            <circle cx="25" cy="-61" r="12" fill="url(#windowgold)" stroke="#a1532e" stroke-width="4"/>
+            <path stroke="#a1532e" stroke-width="2" d="M25-71V-51M15-61H35"/>
+            <rect x="11" y="-39" width="28" height="43" rx="10" fill="#195446" stroke="#663333" stroke-width="3"/>
+            <circle cx="25" cy="-25" r="8" stroke="#6f9e4b" stroke-width="5" fill="none"/>
+            <circle cx="25" cy="-18" r="3" fill="#ff4a48"/>
+            <circle cx="34" cy="-12" r="2" fill="#ffe694"/>
+            <g transform="translate(51 -20) scale(.62)"><use href="#lit-pane"/></g>
+            <path stroke="#e7f5ff" stroke-width="7" stroke-linecap="round" d="M-65 0H68"/>
+            <circle cx="-42" cy="-26" r="37" fill="url(#moonlit)"/>
+          </g>
+          <path fill="#fff" d="M13 190Q96 155 233 180Q295 185 327 175Q410 159 479 173T605 191Q502 206 332 208Q89 207 13 190"/>
+          <path fill="#d4e6f7" d="M345 177Q297 190 332 194T367 207L295 207Q337 200 310 192T321 177Z"/>
+          <g class="saplings"></g>
+          <g class="loader-flakes" fill="#fff"></g>
+        </svg>
+        <div role="progressbar" aria-labelledby="loading-title" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <output aria-hidden="true">0%</output>
+        <p aria-live="off"></p>
+      </div>
+    </dialog>
+    <canvas
+      id="view"
+      aria-label="Your 3D village. Drag to rotate or tilt. Select a piece below and tap the snow to place it."
+    ></canvas>
+    <canvas id="snow"></canvas>
+    <div id="handles"></div>
+    <header>
+      <div class="brand">
+        <div class="name">Hollywick</div>
+        <div class="tag">Christmas Village</div>
+      </div>
+      <div id="settings" class="row"></div>
+    </header>
+    <div id="bottom">
+      <div id="message" role="status"></div>
+      <div id="context" class="row"></div>
+      <div id="toolset">
+        <aside id="edit" class="tools" aria-label="Edit village"></aside>
+        <aside id="camera" class="tools" aria-label="Camera controls"></aside>
+      </div>
+      <section id="dock" aria-label="Village pieces">
+        <nav class="row" id="tabs" aria-label="Piece categories"></nav>
+        <div id="shelf" class="row">
+          <button id="prev" aria-label="Previous pieces"></button>
+          <div id="cards"></div>
+          <button id="next" aria-label="More pieces"></button>
+        </div>
+      </section>
+    </div>
+    <dialog id="modal" aria-labelledby="dialog-title"><div id="modalbody"></div></dialog>
+    <div id="error" hidden></div>
+    <script src="./ui/errors.js"></script>
+    <script type="module" src="./boot.js"></script>
+  </body>
+</html>

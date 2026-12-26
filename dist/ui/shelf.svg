@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 88" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".44" stop-color="#e6f5ff"/><stop offset=".8" stop-color="#a4c3e0"/><stop offset="1" stop-color="#7296b3"/></linearGradient>
+  <linearGradient id="w" x2="0" y2="1"><stop stop-color="#c48447"/><stop offset=".2" stop-color="#6f3321"/><stop offset=".88" stop-color="#41201b"/><stop offset="1" stop-color="#904b2b"/></linearGradient>
+ </defs>
+ <path fill="url(#w)" stroke="#30151c" stroke-width="3" d="M8 27H992L981 75Q980 81 975 81L25 81Q20 81 19 75Z"/>
+ <path stroke="#e0a85e" fill="none" stroke-width="2" d="M14 42H986M19 75H981"/>
+ <path fill="url(#s)" stroke="#c6deee" d="M3 28Q11 2 51 10Q87 17 167 12T300 11T432 13T565 10T730 11T893 13Q952 0 976 10Q1008 25 994 38L987 39L982 58L979 37Q965 41 954 34Q923 31 884 36T741 35T556 36T342 35T190 36T52 35Q46 43 32 38L28 55L24 39Q-3 45 3 28Z"/>
+ <path fill="white" d="M5 26Q13 2 51 9Q87 16 167 11T300 10T432 12T565 9T730 10T893 12Q952 -1 976 9Q990 14 994 22Q965 11 917 20Q833 25 738 19T545 19T317 20T95 18Q39 13 5 26"/>
+</svg>

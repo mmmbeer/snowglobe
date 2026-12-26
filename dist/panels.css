@@ -1,0 +1,416 @@
+/* Keep the dialogs quiet so the pieces, paint and sky previews stand out. */
+dialog {
+  --pad: 19px;
+  --name: 30px;
+  --lights: 3px;
+  --piece: 114px;
+  --gap: 6px;
+  width: min(404px, 95vw);
+  max-width: 96vw;
+  max-height: 90dvh;
+  color: #392b22;
+  border: 0;
+  background: #fff9ec;
+  box-shadow: 0 8px 28px #0a102f54;
+  border-radius: 8px;
+  padding: 0 var(--pad) var(--pad);
+  overscroll-behavior: contain;
+  scrollbar-color: #c3ab88 transparent;
+  scrollbar-width: thin;
+}
+dialog::backdrop { background: #080e2982 }
+#modalbody h2 {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  color: #133e33;
+  background: #fff9ec;
+  border-bottom: 1px solid #d8c7a8;
+  margin: 0 0 12px;
+  padding: 10px 0 8px;
+  font: 1.45rem/1.12 Fraunces, Georgia, serif;
+  gap: 8px;
+}
+#modalbody h2 span { flex: 1 }
+#modalbody h2::before {
+  content: '';
+  width: 29px;
+  height: 24px;
+  background: var(--holly);
+}
+#modalbody h2 button { width: 39px; height: 39px; margin-right: -6px }
+#modalbody h3 { margin: 15px 0 7px; font: 1.05rem Fraunces,serif; color: #613d2f }
+#modalbody p { line-height: 1.45; margin: 9px 0 14px }
+#modalbody small { display: block; margin: 10px 0; font-size: .9rem; color: #664f40 }
+#modalbody hr { height: 1px; border: 0; background: #d8c7a8; margin: 12px 0 }
+#modalbody label, .scene-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+#modalbody button:not(.piece) { border-radius: 4px }
+#modalbody > button {
+  width: 100%;
+  padding: 11px 4px;
+  gap: 13px;
+  justify-content: flex-start;
+}
+#modalbody > button svg { color: #90232a; width: 20px }
+#modalbody button.primary {
+  background: #9e252d;
+  color: white;
+  padding: 11px 17px;
+  justify-content: center;
+}
+#modalbody .primary svg { color: inherit }
+#modalbody > button.selected { color: #164936; background: #e1eadd }
+#modalbody > .selected::after { content: '✓'; margin-left: auto; margin-right: 10px }
+#modalbody button[aria-pressed=true] { background: #174e40; color: white }
+input[type=checkbox] { width: 22px; height: 22px; accent-color: #135343 }
+input[type=color] { width: 59px; height: 38px; padding: 0; border: 0; background: transparent; cursor: pointer }
+.paints, #filters { display: flex; gap: 6px; margin: 12px 0 }
+.paints button { flex: 1; gap: 1px; padding: 5px 2px; min-width: 0 }
+.paints i { flex: 1; height: 31px }
+#modal:has(#collection) { width: min(796px,95vw) }
+input[type=search] {
+  width: 100%;
+  background: #f2ead9;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 12px;
+  outline-color: #185545;
+}
+#filters button { font-size: .92rem; min-height: 37px; padding-inline: 13px; color: #694739 }
+#modalbody #filters .selected { color: #8d1820; box-shadow: inset 0 -2px #a7272d; border-radius: 0 }
+#collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(109px,1fr));
+  gap: 8px;
+  overflow-y: auto;
+  max-height: max(134px,calc(87dvh - 186px));
+  overscroll-behavior: contain;
+  scrollbar-color: #c3ab88 transparent;
+  scrollbar-width: thin;
+}
+#collection .piece {
+  background: radial-gradient(ellipse 47% 6% at 50% 69%,#d9e6ed 42%,transparent 98%);
+}
+#collection .piece span {
+  font-size: .9rem;
+  background: none;
+  box-shadow: none;
+  border: none;
+  color: #4b3125;
+  text-shadow: none;
+}
+#collection .piece img { filter: drop-shadow(0 2px 2px #48312d42) }
+#modal:has(#scene-options) {
+  width: min(422px,96vw);
+  margin: auto 20px auto auto;
+  max-height: calc(100dvh - 36px);
+}
+#modal:has(#scene-options)::backdrop { background: transparent }
+.choices, #crossings, #lamps {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 7px 5px;
+}
+.choices.time { grid-template-columns: repeat(5,minmax(0,1fr)) }
+.choices.sky, .choices.background { grid-template-columns: repeat(4,minmax(0,1fr)) }
+#modalbody :is(.choices,#lamps,#crossings) button {
+  min-height: 39px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 1px;
+  font-size: .875rem;
+  line-height: 1.1;
+}
+#crossings canvas { width: 45px; height: 45px }
+.time i, .swatch { width: 86%; height: 17px; display: flex; outline: 1px solid #44221936 }
+.swatch i { flex: 1 }
+.scene-actions button { font-size: .91rem; min-height: 42px; padding-inline: 4px }
+@media (hover: hover) {
+  :is(#settings, .tools, #shelf, #tabs, #handles) button:enabled:not(.piece):hover { filter: brightness(1.16) }
+  #modalbody button:where(:not(.primary, [aria-pressed=true], .selected)):hover { background-color: #ede3ce }
+  #modalbody button.primary:hover { background: #801b24 }
+  #context button:hover { background-color: #ffffff25 }
+  .piece:hover img { transform: translateY(-3px) scale(1.06) }
+  .piece:hover::before { opacity: .55 }
+  .piece:not(.active):hover span { background: var(--grain), var(--pine) }
+}
+/* Each ornament hangs from its own length of thread. */
+@keyframes ornament-sway {
+  from { rotate: calc(-1 * var(--arc)) }
+  to { rotate: var(--arc) }
+}
+@keyframes sign-swing {
+  0%, 100% { rotate: 0deg }
+  25% { rotate: 2.35deg }
+  75% { rotate: -2.35deg }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #settings button {
+    transform-origin: 50% -27px;
+    animation: ornament-sway var(--period) ease-in-out var(--phase) infinite alternate;
+  }
+  #settings button:nth-child(1) { --arc: .95deg; --period: 3.17s; --phase: -1.32s }
+  #settings button:nth-child(2) { --arc: 2.45deg; --period: 2.43s; --phase: -3.66s }
+  #settings button:nth-child(3) { --arc: 1.95deg; --period: 2.09s; --phase: -.21s }
+  #settings button:nth-child(4) { --arc: 2.25deg; --period: 2.76s; --phase: -2.31s }
+  #settings button:nth-child(5) { --arc: 2.7deg; --period: 2.57s; --phase: -1.12s }
+  #settings button:is(:hover,:focus-visible,:active) { animation-play-state: paused }
+  .tool-face { transition: transform .38s cubic-bezier(.25,1.7,.48,1) }
+  .tools button:enabled:active .tool-face {
+    transform: perspective(165px) rotateX(-19deg);
+    transition: transform 65ms ease-out;
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tools button:enabled:hover .tool-face { animation: sign-swing 1.48s ease-in-out infinite }
+}
+@media (prefers-reduced-motion: reduce) {
+  button, .piece img { transition: none }
+}
+@media (max-width: 1020px) {
+  #dock { --count: 6; --piece: 128px }
+  #tabs { gap: 7px }
+  #tabs button { padding-inline: 10px; gap: 5px; font-size: .97rem }
+  .tools { --tool: 42px }
+  #bottom { width: calc(100% - 24px) }
+}
+@media (max-width: 840px) {
+  #tabs button { font-size: .88rem; padding-inline: 7px; gap: 3px }
+  #tabs .emblem { width: 23px }
+  #dock { --count: 5; --piece: 119px }
+  #settings { gap: 10px; --ball: 44px }
+  .brand { width: 210px }
+}
+@media (max-width: 720px) {
+  :root { --inset: max(6px, env(safe-area-inset-left), env(safe-area-inset-right)) }
+  .brand { width: clamp(140px, 47vw, 208px) }
+  .name { text-shadow: 0 1px #bd6e39, 0 2px 1px #520e1d }
+  .tag { font-size: 4.2cqw; letter-spacing: .32cqw }
+  #settings { --ball: clamp(36px, 10vw, 44px); gap: 7px; margin: max(20px, env(safe-area-inset-top)) 2px 0 0 }
+  #weather span, #weather svg:last-child { display: none }
+  #settings #weather { width: var(--ball); height: var(--ball); min-height: 0; padding: 0 }
+  #settings #weather::before { left: 50%; box-shadow: none }
+  #settings #weather::after { height: 13px; top: -7px }
+  svg { width: 20px; height: 20px }
+  #bottom {
+    width: calc(100% - 8px);
+    bottom: max(5px, env(safe-area-inset-bottom));
+    gap: 15px;
+  }
+  #dock { --count: 4; --piece: 112px; --ball: 34px; --name: 29px; --lights: 14px; --gap: 4px }
+  #tabs { gap: 4px; padding-inline: 3px }
+  #tabs button {
+    height: 53px;
+    flex-direction: column;
+    flex: 1 1 0;
+    font-size: .82rem;
+    line-height: 1;
+    padding: 3px 0;
+    gap: 1px;
+    border-width: 1px;
+    border-radius: 5px;
+  }
+  #tabs button:first-child { flex-grow: 1.3 }
+  #tabs button[aria-haspopup] svg:last-child { position: absolute; right: 2px; top: 6px; width: 12px }
+  #tabs .emblem { width: 26px; height: 26px }
+  #tabs button::before { height: 13px; top: -7px; left: -2px; right: -2px }
+  #tabs button.active::after { width: 7px; height: 7px; bottom: -6px; border-width: 0 1px 1px 0 }
+  #shelf { padding: 0 2px; gap: 3px }
+  .piece span { font-size: .825rem }
+  #context, #message { font-size: .86rem; padding: 4px 5px; gap: 2px; max-width: calc(100% - 8px) }
+  #context > span { margin-inline: 3px; max-width: 140px; line-height: 1.15 }
+  #context button { min-width: 33px; height: 35px }
+  #context .label { padding: 0 4px; gap: 4px }
+  dialog { --pad: 12px }
+  #modalbody h2 { font-size: 1.25rem; margin-bottom: 11px }
+  #modal:has(#scene-options) { margin: auto auto max(8px, env(safe-area-inset-bottom)); max-height: 55dvh }
+  #collection { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px }
+  #modalbody #filters button { padding-inline: 3px }
+}
+@media (max-width: 720px) and (orientation: portrait) {
+  #toolset {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 2.5vw, 18px);
+    padding-bottom: 10px;
+  }
+  #toolset .tools {
+    --tool: min(44px, calc((100vw - 47px) / 10));
+    position: static;
+    transform: none;
+    flex-direction: row;
+    gap: 3px;
+  }
+  .tools hr { display: none }
+  .tools button { height: max(38px, var(--tool)) }
+  .tool-face { border-width: 1px; border-radius: 4px }
+  .tools::before, .tools::after, .tools button + button::before, .tools button + button::after { display: none }
+  .tools button:first-child::before {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    height: 13px;
+    inset: -7px -3px auto;
+    width: calc(500% + 25px);
+    background: var(--frost);
+    z-index: 1;
+  }
+}
+@media (max-width: 540px) {
+  #dock { --count: 3 }
+  #tabs button { font-size: clamp(.72rem, 3.15vw, .85rem) }
+  #collection .piece span { font-size: .8rem }
+  #settings { gap: 5px }
+}
+@media (max-width: 430px) {
+  #context .label span { display: none }
+  #context:has(.label) > span {
+    max-width: calc(100vw - 190px);
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-height: 680px) and (orientation: portrait) {
+  #dock { --piece: 94px; --lights: 11px }
+  #tabs button { height: 48px }
+  #bottom { gap: 11px }
+}
+@media (max-width: 369px) {
+  #context:has(.label) > span { max-width: calc(100vw - 185px) }
+  #context:has(.label) button { min-width: 37px }
+  .brand { width: 42vw }
+  #settings { --ball: 35px; gap: 4px }
+  #tabs { gap: 3px }
+  #tabs button { font-size: .69rem }
+  .piece span { font-size: .755rem }
+  #modalbody :is(.choices,.scene-actions) button { font-size: .795rem; padding-inline: 1px }
+}
+@media (max-height: 745px) and (min-width: 721px) {
+  #dock { --piece: 110px; --lights: 14px }
+  #tabs button { height: 39px }
+  .tools { --tool: 39px }
+  .brand { width: 214px }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .brand { width: 148px }
+  #settings { --ball: 34px; margin-top: 14px; gap: 7px }
+  #settings #weather { min-height: 0; width: 35px; height: 34px; padding: 0 }
+  #settings #weather::before { box-shadow: none; left: 50% }
+  #weather span, #weather svg:last-child { display: none }
+  .tools { --tool: 34px; top: auto; transform: none; bottom: 11px; gap: 5px }
+  #bottom { bottom: 4px; width: calc(100% - 2 * var(--inset) - 88px); gap: 9px }
+  #dock { --count: 6; --name: 23px; --lights: 6px; --piece: 74px; --ball: 30px }
+  #tabs { margin-bottom: 1px; gap: 4px }
+  #tabs button { flex-direction: row; font-size: .8rem; height: 30px; padding: 1px 6px 0; gap: 3px }
+  #tabs button::before { height: 11px; top: -6px }
+  #tabs .emblem { width: 19px; height: 20px }
+  #tabs button[aria-haspopup] svg:last-child { position: static; width: 11px }
+  .piece span { font-size: .73rem; line-height: .95 }
+  #shelf { padding: 0; gap: 3px }
+  #shelf::after { display: none }
+  #shelf::before { height: 53px }
+  #shelf > button { margin-top: 22px }
+  #context, #message { padding: 1px 5px; font-size: .85rem }
+  #context button { height: 31px }
+  #modal:has(#scene-options) { width: min(380px, 73vw); max-height: 92dvh; margin: auto 8px auto auto }
+}
+@media (max-height: 530px) and (orientation: landscape) and (max-width: 769px) {
+  #dock { --count: 4 }
+  #tabs button { padding-inline: 3px; font-size: .76rem }
+}
+@media (max-height: 530px) and (orientation: landscape) and (max-width: 620px) {
+  #tabs .emblem { display: none }
+  #dock { --count: 3 }
+}
+
+/* A small hanging sign while the starter village is still untouched. */
+#start-empty {
+  pointer-events: auto;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--grain), var(--pine);
+  color: var(--cream);
+  border: 2px solid var(--gilt);
+  border-radius: 6px;
+  box-shadow: var(--relief);
+  padding: 7px 12px;
+  font-size: .925rem;
+  white-space: nowrap;
+}
+#start-empty::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  width: 68%;
+  height: 9px;
+  border-inline: 3px solid var(--gilt);
+}
+#start-empty svg { width: 18px }
+#village-name {
+  width: 100%;
+  background: #f2ead9;
+  border: 1px solid #c3ab88;
+  border-radius: 4px;
+  padding: 10px 12px;
+  margin-top: 6px;
+  user-select: text;
+  outline-color: #185545;
+}
+.saved-village {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #d8c7a8;
+}
+.saved-village button:first-child {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px;
+  gap: 12px;
+  text-align: left;
+  justify-content: flex-start;
+  color: #164936;
+}
+.saved-village button:last-child { width: 44px; height: 44px; color: #90232a }
+#modalbody .saved-village small { margin: 3px 0 0; font-size: .825rem }
+.saved-village span, #modalbody p, #message { overflow-wrap: anywhere }
+#modalbody [role=alert] { color: #90232a }
+
+#modalbody input[id^="volume-"] {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+  accent-color: #135343;
+}
+
+#context .ornament-controls, #context .ornament-controls label {
+  display: flex; align-items: center; gap: 7px; font-size: .91rem; color: #fff5d6;
+}
+#context .ornament-controls { border-left: 1px solid #ffe9bb52; padding-inline: 7px 3px }
+#context .ornament-controls button {
+  padding-inline: 8px; color: #ffe4a3; border: 1px solid #ebc27b80; background: #54221566;
+}
+.ornament-controls input {
+  width: clamp(92px, 14vw, 155px); margin: 0; height: 34px;
+  accent-color: #ffd378; cursor: ew-resize; touch-action: none;
+}
+.ornament-controls output { min-width: 4.4ch; font-variant-numeric: tabular-nums }
+.ornament-controls.blocked output { color: #ff968f }
+@media(max-width: 655px) {
+  #context .ornament-controls {
+    order: 2; flex-basis: 100%; border: 0; padding: 0; justify-content: center;
+  }
+  #context .ornament-controls input { width: clamp(85px, 30vw, 155px) }
+}
+#collection .piece[hidden] { display: none }

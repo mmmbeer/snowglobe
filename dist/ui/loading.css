@@ -1,0 +1,268 @@
+#loading {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(ellipse at 50% 46%, #315477ee, #0c223bea 53%, #06152bf7);
+  border-radius: 0;
+  box-shadow: none;
+  color: #fff6dd;
+  overflow: auto;
+  cursor: progress;
+}
+#loading[open] {
+  display: grid;
+  place-items: center;
+}
+#loading::backdrop {
+  background: #08192d66;
+}
+.winter-scene {
+  width: min(92vw, 660px, 112dvh);
+  margin: auto;
+  padding: 14px 0;
+  text-align: center;
+}
+#loading h2 {
+  font:
+    1.8rem/1.2 Fraunces,
+    Georgia,
+    serif;
+  font-size: clamp(1.35rem, 5.6vw, 2.05rem);
+  color: #fff6dd;
+  text-shadow: 0 2px 2px #102543;
+  margin: 0 0 0.6rem;
+}
+#loading .winter-art {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+#loading [role='progressbar'] {
+  position: relative;
+  width: 88%;
+  margin: -4.1% auto 0;
+  border-radius: 32px;
+  background: #102844;
+  border: 2px solid #fce7ba;
+  box-shadow:
+    0 -3px 0 #f4fbff,
+    0 4px 0 #08193877,
+    inset 0 3px 3px #010e24;
+  height: clamp(16px, 3vw, 21px);
+  padding: 2px;
+}
+#loading i {
+  display: block;
+  position: relative;
+  width: var(--progress, 0%);
+  height: 100%;
+  background:
+    linear-gradient(#ffffff70, transparent 45%, #620b2633),
+    repeating-linear-gradient(-55deg, #ce293a 0 10px, #fff8e1 10px 17px);
+  border-radius: 25px;
+}
+#loading i:after {
+  content: '';
+  width: 27px;
+  height: 27px;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(50%, -50%);
+  background: #ffe897;
+  clip-path: polygon(50% 0, 65% 31%, 100% 37%, 74% 62%, 81% 98%, 50% 80%, 19% 98%, 26% 62%, 0 37%, 35% 31%);
+}
+#loading output {
+  display: block;
+  color: #ffd892;
+  font:
+    1.1rem Fraunces,
+    Georgia,
+    serif;
+  margin: 15px 0 7px;
+}
+#loading p {
+  margin: 0 auto;
+  max-width: 94%;
+  color: #fff8e9;
+  min-height: 2.8em;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.pop-tree {
+  transform: scale(0);
+  transform-origin: 0 0;
+}
+.planted {
+  transform: scale(1);
+  animation: fir-pop 0.42s both;
+}
+.loader-flakes circle {
+  animation: loader-flurry 5.5s linear infinite;
+}
+.warm-smoke {
+  animation: woodsmoke 2.6s ease-in-out infinite alternate;
+}
+@keyframes fir-pop {
+  0% {
+    transform: scale(0.1, 0);
+  }
+  60% {
+    transform: scale(0.88, 1.17);
+  }
+  80% {
+    transform: scale(1.06, 0.93);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes loader-flurry {
+  0% {
+    transform: translate(-9px, -20px);
+    opacity: 0;
+  }
+  24%,
+  70% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(9px, 24px);
+    opacity: 0;
+  }
+}
+@keyframes woodsmoke {
+  to {
+    transform: translate(-6px, -6px);
+    opacity: 0.24;
+  }
+}
+@media (max-height: 430px) {
+  #loading h2 {
+    font-size: 1.3rem;
+    margin-bottom: 0;
+  }
+  .winter-scene {
+    width: min(90vw, 100dvh);
+    padding: 5px 0;
+  }
+  #loading p {
+    font-size: 1rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #loading * {
+    transition: none;
+    animation: none;
+  }
+}
+
+#village-photo {
+  width: min(780px, 95vw);
+  max-height: 95dvh;
+  color: #153e35;
+  padding: 0 14px 12px;
+}
+#village-photo[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.photo-title,
+.photo-title h2,
+.photo-controls,
+.photo-controls a {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.photo-title {
+  justify-content: space-between;
+  padding: 5px 0;
+}
+.photo-title h2 {
+  margin: 0;
+  font:
+    1.4rem Fraunces,
+    Georgia,
+    serif;
+}
+.photo-title h2::before {
+  content: '';
+  width: 33px;
+  height: 27px;
+  background: var(--holly);
+}
+.photo-title button {
+  width: 40px;
+  height: 40px;
+}
+#village-photo img {
+  min-height: 0;
+  object-fit: contain;
+  max-height: 65dvh;
+  align-self: center;
+  max-width: 100%;
+  touch-action: pinch-zoom;
+  user-select: auto;
+  -webkit-touch-callout: default;
+}
+.photo-controls {
+  padding-top: 13px;
+  justify-content: flex-end;
+  gap: 14px;
+  font-weight: 700;
+}
+.photo-controls .to-card {
+  margin-right: auto;
+}
+.photo-controls a {
+  padding: 10px 14px;
+  border: 1px solid #a26937;
+  border-radius: 4px;
+  background: var(--berry);
+  box-shadow:
+    inset 0 0 0 2px #ffd79744,
+    0 2px 0 #612e26;
+  color: #fff5db;
+  text-decoration: none;
+  justify-content: center;
+}
+.photo-controls button {
+  min-height: 42px;
+}
+.photo-controls [hidden] {
+  display: none;
+}
+.photo-help {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #695644;
+  padding-top: 10px;
+}
+@media (max-width: 430px) {
+  #village-photo {
+    padding-inline: 10px;
+  }
+  .photo-controls {
+    gap: 8px;
+    font-size: 0.94rem;
+  }
+  .photo-controls a {
+    padding: 10px;
+    gap: 4px;
+  }
+  .photo-controls .to-card svg {
+    display: none;
+  }
+}
+@media (max-width: 345px) {
+  .photo-controls a svg {
+    display: none;
+  }
+}
